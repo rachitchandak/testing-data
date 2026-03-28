@@ -1,0 +1,17 @@
+.shop {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+.categories {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+  justify-content: center;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+}
