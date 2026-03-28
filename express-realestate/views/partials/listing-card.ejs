@@ -1,0 +1,20 @@
+<article class="listing-card">
+  <div class="listing-card__image-wrapper">
+    <img src="<%= listing.image %>" alt="<%= listing.title %>" class="listing-card__image" />
+    <% if (listing.featured) { %>
+      <span class="listing-card__featured">★ Featured</span>
+    <% } %>
+    <span class="listing-card__type"><%= listing.type %></span>
+  </div>
+  <div class="listing-card__content">
+    <p class="listing-card__location">📍 <%= listing.location %></p>
+    <h3 class="listing-card__title"><%= listing.title %></h3>
+    <p class="listing-card__price">$<%= listing.price.toLocaleString() %></p>
+    <div class="listing-card__specs">
+      <span>🛏️ <%= listing.beds %> Beds</span>
+      <span>🛁 <%= listing.baths %> Baths</span>
+      <span>📐 <%= listing.sqft.toLocaleString() %> sqft</span>
+    </div>
+    <button class="listing-card__cta">View Details</button>
+  </div>
+</article>

@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+dist/
+*/dist/
+build/
+*/build/
+.next/
+*/.next/
+.nuxt/
+*/.nuxt/
+.astro/
+*/.astro/
+.angular/
+*/.angular/
+.cache/
+*/.cache/
+out/
+*/out/
+
+# Environment
+.env
+.env.*
+*/.env
+*/.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE
+.vscode/
+*/.vscode/
+.idea/
+*/.idea/

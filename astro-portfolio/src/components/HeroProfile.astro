@@ -1,0 +1,39 @@
+---
+const { name, role, bio, avatar, socials = {} } = Astro.props;
+---
+
+<section class="hero-profile">
+  <div class="hero-profile__inner">
+    <img src={avatar} alt={name} class="hero-profile__avatar" />
+    <div class="hero-profile__info">
+      <h1 class="hero-profile__name">{name}</h1>
+      <p class="hero-profile__role">{role}</p>
+      <p class="hero-profile__bio">{bio}</p>
+      <div class="hero-profile__socials">
+        {socials.github && <a href={socials.github} class="social-link">GitHub</a>}
+        {socials.twitter && <a href={socials.twitter} class="social-link">Twitter</a>}
+        {socials.linkedin && <a href={socials.linkedin} class="social-link">LinkedIn</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-profile {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+    padding: 100px 24px 80px;
+    color: #fff;
+  }
+  .hero-profile__inner { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 48px; }
+  .hero-profile__avatar { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(168,85,247,0.5); }
+  .hero-profile__name { font-size: 2.8rem; font-weight: 800; margin: 0 0 4px; }
+  .hero-profile__role { color: #a855f7; font-size: 1.1rem; font-weight: 600; margin: 0 0 16px; }
+  .hero-profile__bio { color: rgba(255,255,255,0.7); font-size: 1rem; line-height: 1.7; margin: 0 0 24px; max-width: 500px; }
+  .hero-profile__socials { display: flex; gap: 12px; }
+  .social-link {
+    color: #fff; text-decoration: none; padding: 8px 20px;
+    border: 1px solid rgba(255,255,255,0.3); border-radius: 8px;
+    font-size: 0.85rem; font-weight: 500; transition: all 0.2s;
+  }
+  .social-link:hover { background: rgba(168,85,247,0.3); border-color: #a855f7; }
+</style>

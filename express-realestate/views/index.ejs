@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prestige Properties — Luxury Real Estate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #f8f6f3; color: #1a1a2e; }
+
+    /* Header */
+    .header { background: #fff; border-bottom: 1px solid #e8e4de; }
+    .header__inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 72px; padding: 0 24px; }
+    .header__logo { font-size: 1.4rem; font-weight: 800; color: #0d9488; text-decoration: none; }
+    .header__nav { display: flex; gap: 28px; }
+    .header__nav a { text-decoration: none; color: #64748b; font-weight: 500; font-size: 0.9rem; }
+    .header__nav a:hover { color: #0d9488; }
+    .header__cta { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; padding: 8px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 80px 24px; background: linear-gradient(135deg, #042f2e, #134e4a, #115e59); color: #fff; }
+    .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 12px; }
+    .hero p { color: rgba(255,255,255,0.7); font-size: 1.1rem; max-width: 500px; margin: 0 auto; }
+
+    /* Search Filters */
+    .search-filters { background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 8px 40px rgba(0,0,0,0.1); max-width: 1000px; margin: -50px auto 48px; position: relative; z-index: 10; }
+    .search-filters__title { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; }
+    .search-filters__row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+    .filter-field { display: flex; flex-direction: column; gap: 6px; }
+    .filter-field label { font-size: 0.8rem; font-weight: 600; color: #475569; text-transform: uppercase; }
+    .filter-field input, .filter-field select { padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.9rem; font-family: inherit; }
+    .filter-field input:focus, .filter-field select:focus { border-color: #0d9488; outline: none; }
+    .search-filters__btn { width: 100%; background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+
+    /* Main */
+    .main { max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+    .section-title { font-size: 1.6rem; font-weight: 800; margin-bottom: 28px; color: #042f2e; }
+
+    /* Listing Card */
+    .listings-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 28px; margin-bottom: 60px; }
+    .listing-card { background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+    .listing-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.12); }
+    .listing-card__image-wrapper { position: relative; height: 240px; overflow: hidden; }
+    .listing-card__image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .listing-card:hover .listing-card__image { transform: scale(1.06); }
+    .listing-card__featured { position: absolute; top: 12px; left: 12px; background: #f59e0b; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+    .listing-card__type { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); color: #fff; padding: 4px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; }
+    .listing-card__content { padding: 24px; }
+    .listing-card__location { color: #64748b; font-size: 0.85rem; margin-bottom: 6px; }
+    .listing-card__title { font-size: 1.15rem; font-weight: 700; color: #0f172a; margin: 0 0 8px; }
+    .listing-card__price { font-size: 1.4rem; font-weight: 800; color: #0d9488; margin: 0 0 12px; }
+    .listing-card__specs { display: flex; gap: 16px; color: #64748b; font-size: 0.85rem; margin-bottom: 16px; }
+    .listing-card__cta { width: 100%; background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+
+    /* Agent Card */
+    .agents-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-bottom: 60px; }
+    .agent-card { background: #fff; border-radius: 16px; padding: 28px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .agent-card__photo { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; }
+    .agent-card__name { font-weight: 700; font-size: 1.05rem; color: #0f172a; margin: 0 0 4px; }
+    .agent-card__title { color: #0d9488; font-size: 0.85rem; font-weight: 600; margin: 0 0 8px; }
+    .agent-card__phone { color: #64748b; font-size: 0.85rem; margin: 0 0 4px; }
+    .agent-card__sales { color: #94a3b8; font-size: 0.8rem; margin: 0 0 16px; }
+    .agent-card__contact { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #fff; border: none; padding: 10px 24px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+
+    /* Footer */
+    .footer { text-align: center; padding: 32px; color: #94a3b8; border-top: 1px solid #e8e4de; background: #fff; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">🏠 Prestige Properties</a>
+      <nav class="header__nav">
+        <a href="/">Buy</a>
+        <a href="/">Rent</a>
+        <a href="/">Sell</a>
+        <a href="/">Agents</a>
+        <a href="/">About</a>
+      </nav>
+      <button class="header__cta">List Property</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Find Your Perfect Home</h1>
+    <p>Luxury properties, expert agents, and premium service since 2005.</p>
+  </section>
+
+  <%- include('partials/search-filters') %>
+
+  <main class="main">
+    <h2 class="section-title">🏡 Featured Listings</h2>
+    <div class="listings-grid">
+      <% listings.forEach(function(listing) { %>
+        <%- include('partials/listing-card', { listing }) %>
+      <% }); %>
+    </div>
+
+    <h2 class="section-title">👥 Our Top Agents</h2>
+    <div class="agents-grid">
+      <% agents.forEach(function(agent) { %>
+        <%- include('partials/agent-card', { agent }) %>
+      <% }); %>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Prestige Properties. All rights reserved.</p>
+  </footer>
+</body>
+</html>
